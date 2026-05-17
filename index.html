@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Taskify - Modern To-Do List</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <div class="app-box">
+            <!-- Header -->
+            <header class="header">
+            <div class="logo">
+                <i class="fa-solid fa-check-double"></i>
+                <h1>Taskify</h1>
+            </div>
+            <div class="header-actions">
+                <div class="date-display" id="currentDate"></div>
+            </div>
+        </header>
+
+        <!-- Dashboard Stats -->
+        <section class="dashboard-stats">
+            <div class="stat-card">
+                <div class="stat-icon"><i class="fa-solid fa-list-check"></i></div>
+                <div class="stat-details">
+                    <h3 id="totalTasks">0</h3>
+                    <p>Total Tasks</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon completed"><i class="fa-solid fa-check-circle"></i></div>
+                <div class="stat-details">
+                    <h3 id="completedTasks">0</h3>
+                    <p>Completed</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon pending"><i class="fa-solid fa-clock"></i></div>
+                <div class="stat-details">
+                    <h3 id="pendingTasks">0</h3>
+                    <p>Pending</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Progress Section -->
+        <section class="progress-section">
+            <div class="progress-header">
+                <span>Overall Progress</span>
+                <span id="progressPercentage">0%</span>
+            </div>
+            <div class="progress-bar-container">
+                <div class="progress-bar" id="progressBar"></div>
+            </div>
+        </section>
+
+        <main class="main-content">
+            <!-- Add Task Form -->
+            <section class="add-task-section">
+                <h2>Add New Task</h2>
+                <form id="taskForm" class="task-form">
+                    <div class="form-group full-width">
+                        <label for="taskInput">Task Description</label>
+                        <input type="text" id="taskInput" placeholder="What needs to be done?" required>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="categoryInput">Category</label>
+                            <select id="categoryInput">
+                                <option value="Personal">Personal</option>
+                                <option value="Work">Work</option>
+                                <option value="Study">Study</option>
+                                <option value="Shopping">Shopping</option>
+                                <option value="Others">Others</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="priorityInput">Priority</label>
+                            <select id="priorityInput">
+                                <option value="Low">Low Priority</option>
+                                <option value="Medium">Medium Priority</option>
+                                <option value="High">High Priority</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="dateInput">Due Date</label>
+                            <input type="date" id="dateInput">
+                        </div>
+                        <div class="form-group">
+                            <label for="timeInput">Due Time</label>
+                            <input type="time" id="timeInput">
+                        </div>
+                        <div class="form-group submit-group">
+                            <label class="hidden-label">&nbsp;</label>
+                            <button type="submit" id="addTaskBtn" class="primary-btn">
+                                <i class="fa-solid fa-plus"></i> Add Task
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </section>
+
+            <!-- Filters and Search -->
+            <section class="filters-section">
+                <div class="search-bar">
+                    <i class="fa-solid fa-search"></i>
+                    <input type="text" id="searchInput" placeholder="Search tasks...">
+                </div>
+                <div class="filter-controls">
+                    <select id="statusFilter">
+                        <option value="All">All Statuses</option>
+                        <option value="Pending">Pending</option>
+                        <option value="Completed">Completed</option>
+                    </select>
+                    <select id="categoryFilter">
+                        <option value="All">All Categories</option>
+                        <option value="Personal">Personal</option>
+                        <option value="Work">Work</option>
+                        <option value="Study">Study</option>
+                        <option value="Shopping">Shopping</option>
+                        <option value="Others">Others</option>
+                    </select>
+                    <select id="priorityFilter">
+                        <option value="All">All Priorities</option>
+                        <option value="High">High</option>
+                        <option value="Medium">Medium</option>
+                        <option value="Low">Low</option>
+                    </select>
+                </div>
+            </section>
+
+            <!-- Task List -->
+            <section class="task-list-section">
+                <div class="list-header">
+                    <h2>Your Tasks</h2>
+                    <button id="clearAllBtn" class="text-btn">Clear All</button>
+                </div>
+                <div id="taskList" class="task-list">
+                    <!-- Tasks will be dynamically injected here -->
+                </div>
+                
+                <!-- Empty State -->
+                <div id="emptyState" class="empty-state">
+                    <div class="empty-icon"><i class="fa-regular fa-clipboard"></i></div>
+                    <h3>No tasks found</h3>
+                    <p>You're all caught up! Add a task to get started.</p>
+                </div>
+            </section>
+        </main>
+        </div> <!-- End app-box -->
+    </div>
+
+    <!-- Edit Task Modal -->
+    <div id="editModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Edit Task</h2>
+                <button id="closeModalBtn" class="close-btn"><i class="fa-solid fa-times"></i></button>
+            </div>
+            <form id="editTaskForm" class="task-form">
+                <input type="hidden" id="editTaskId">
+                <div class="form-group full-width">
+                    <label for="editTaskInput">Task Description</label>
+                    <input type="text" id="editTaskInput" required>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="editCategoryInput">Category</label>
+                        <select id="editCategoryInput">
+                            <option value="Personal">Personal</option>
+                            <option value="Work">Work</option>
+                            <option value="Study">Study</option>
+                            <option value="Shopping">Shopping</option>
+                            <option value="Others">Others</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="editPriorityInput">Priority</label>
+                        <select id="editPriorityInput">
+                            <option value="Low">Low</option>
+                            <option value="Medium">Medium</option>
+                            <option value="High">High</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="editDateInput">Due Date</label>
+                        <input type="date" id="editDateInput">
+                    </div>
+                    <div class="form-group">
+                        <label for="editTimeInput">Due Time</label>
+                        <input type="time" id="editTimeInput">
+                    </div>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" id="cancelEditBtn" class="secondary-btn">Cancel</button>
+                    <button type="submit" class="primary-btn">Save Changes</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Confetti JS for visual appeal -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <!-- Custom JS -->
+    <script src="script.js"></script>
+</body>
+</html>
